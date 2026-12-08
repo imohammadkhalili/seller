@@ -1,0 +1,707 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Seller</string>
+    <string name="app_subtitle">مدیریت فروش، انبار و مشتریان</string>
+
+    <!-- Navigation (3 Bottom Tabs + Side Menu) -->
+    <string name="nav_dashboard">داشبورد</string>
+    <string name="nav_pos">ثبت سفارش</string>
+    <string name="nav_warehouse">انبار</string>
+    <string name="nav_customers">مشتریان</string>
+    <string name="nav_transactions">تراکنش‌ها</string>
+
+    <!-- Dashboard Periods & Date Range -->
+    <string name="period_daily">روزانه</string>
+    <string name="period_weekly">هفتگی</string>
+    <string name="period_monthly">ماهانه</string>
+    <string name="period_custom">بازه خاص</string>
+    <string name="dashboard_sales_label">فروش دوره</string>
+    <string name="dashboard_profit_label">سود خالص دوره</string>
+    <string name="dashboard_transactions_count_format">%1$s تراکنش</string>
+    <string name="dashboard_units_count_format">%1$s عدد</string>
+    <string name="dashboard_select_range">انتخاب از تقویم</string>
+    <string name="dashboard_range_single_format">تاریخ: %1$s</string>
+    <string name="dashboard_range_between_format">%1$s تا %2$s</string>
+    <string name="dashboard_chart_title">نمودار گزارش فروش</string>
+    <string name="dashboard_chart_legend_sales">فروش</string>
+    <string name="dashboard_chart_legend_profit">سود</string>
+    <string name="dashboard_chart_empty">در این بازه زمانی هنوز تراکنشی ثبت نشده است</string>
+    <string name="dashboard_chart_tap_hint">روی هر ستون بزنید تا جزئیات نمایش داده شود</string>
+    <string name="dashboard_recent_transactions">تراکنش‌های اخیر این بازه</string>
+    <string name="dashboard_see_all">مشاهده همه</string>
+    <string name="dashboard_low_stock_title">هشدار موجودی کم انبار</string>
+    <string name="dashboard_low_stock_alert_format">%1$s کالا موجودی کمتر از %2$s عدد دارند</string>
+    <string name="dashboard_low_stock_item_format">%1$s (%2$s عدد)</string>
+    <string name="dashboard_record_transaction">ثبت فروش جدید</string>
+    <string name="dashboard_no_warehouse_items_title">ابتدا کالا را در انبار ثبت کنید</string>
+    <string name="dashboard_no_warehouse_items_subtitle">برای ثبت فروش، ابتدا کالا را همراه با دسته‌بندی، مبلغ خرید، کرایه و مارجین در تب انبار اضافه کنید.</string>
+    <string name="dashboard_go_to_warehouse">رفتن به انبار</string>
+    <string name="dashboard_welcome_greeting">خوش آمدید</string>
+    <string name="dashboard_quick_pos">ثبت فروش</string>
+    <string name="dashboard_quick_warehouse">انبار کالا</string>
+    <string name="dashboard_quick_customers">مشتریان</string>
+    <string name="dashboard_quick_transactions">تراکنش‌ها</string>
+    <string name="dashboard_overview_insights">نمای هوشمند فروشگاه</string>
+    <string name="dashboard_cash_ratio_title">نسبت فروش نقدی</string>
+    <string name="dashboard_cash_ratio_subtitle">نقدی: %1$s • غیرنقدی: %2$s</string>
+    <string name="dashboard_stock_health_title">سلامت موجودی انبار</string>
+    <string name="dashboard_stock_health_ok">همه کالاها موجودی کافی دارند (%1$s کالا)</string>
+
+    <!-- Visual Shamsi Calendar Picker & Date Range Sheet -->
+    <string name="calendar_picker_title">تقویم شمسی</string>
+    <string name="calendar_pick_date">انتخاب از تقویم</string>
+    <string name="calendar_prev_month">ماه قبل</string>
+    <string name="calendar_next_month">ماه بعد</string>
+    <string name="date_range_sheet_title">انتخاب تاریخ یا بازه زمانی</string>
+    <string name="date_range_mode_single">یک روز خاص</string>
+    <string name="date_range_mode_between">بازه دو تاریخ</string>
+    <string name="date_range_start_label">از تاریخ (شمسی)</string>
+    <string name="date_range_end_label">تا تاریخ (شمسی)</string>
+    <string name="date_range_day_label">تاریخ مورد نظر (شمسی)</string>
+    <string name="date_preset_today">امروز</string>
+    <string name="date_preset_yesterday">دیروز</string>
+    <string name="date_preset_last_3">۳ روز اخیر</string>
+    <string name="date_preset_last_7">۷ روز اخیر</string>
+    <string name="date_preset_last_30">۳۰ روز اخیر</string>
+    <string name="action_apply_range">اعمال بازه زمانی</string>
+
+    <!-- POS / Register Sale & Cart Tab -->
+    <string name="pos_search_hint">جستجوی کالا برای افزودن به سبد خرید...</string>
+    <string name="pos_category_all">همه دسته‌ها</string>
+    <string name="pos_add_to_cart">افزودن به سبد</string>
+    <string name="pos_cart_title">سبد خرید و تسویه فاکتور</string>
+    <string name="pos_cart_bar_format">%1$s کالا در سبد • %2$s %3$s</string>
+    <string name="pos_checkout_button">تکمیل و ثبت تراکنش</string>
+    <string name="pos_clear_cart">خالی کردن سبد</string>
+    <string name="pos_empty_cart">سبد خرید خالی است</string>
+    <string name="pos_select_customer">انتخاب مشتری (اختیاری)</string>
+    <string name="pos_walkin_customer">مشتری گذری (بدون ثبت)</string>
+    <string name="pos_discount_title">تخفیف فاکتور</string>
+    <string name="pos_discount_amount">مبلغی</string>
+    <string name="pos_discount_percent">درصدی ٪</string>
+    <string name="pos_discount_placeholder_amount">مبلغ تخفیف</string>
+    <string name="pos_discount_placeholder_percent">درصد تخفیف (مثلاً ۱۰)</string>
+    <string name="pos_payment_section_title">نحوه پرداخت (نقدی / غیرنقدی)</string>
+    <string name="payment_method_cash">نقدی کامل</string>
+    <string name="payment_method_non_cash">غیرنقدی کامل</string>
+    <string name="payment_method_split">نقدی + غیرنقدی</string>
+    <string name="pos_cash_paid_label">مبلغ پرداختی نقدی</string>
+    <string name="pos_non_cash_paid_label">مبلغ غیرنقدی</string>
+    <string name="pos_non_cash_as_debt_title">ثبت مبلغ غیرنقدی به عنوان بدهی مشتری (نسیه)</string>
+    <string name="pos_non_cash_as_debt_subtitle">در صورت فعال بودن، به مانده بدهی مشتری در تب مشتریان اضافه می‌شود</string>
+    <string name="pos_subtotal_label">جمع کل کالاها</string>
+    <string name="pos_discount_row_label">تخفیف اعمال‌شده</string>
+    <string name="pos_payable_total_label">مبلغ نهایی قابل پرداخت</string>
+    <string name="pos_confirm_sale_button">ثبت تراکنش و کسر از انبار</string>
+    <string name="pos_sale_success_title">تراکنش با موفقیت ثبت شد</string>
+    <string name="pos_export_pdf_button">خروجی PDF فاکتور</string>
+
+    <!-- Customers Tab -->
+    <string name="customers_summary_title">خلاصه مشتریان</string>
+    <string name="customers_total_count_format">%1$s مشتری</string>
+    <string name="customers_total_purchases">جمع کل خریدها</string>
+    <string name="customers_total_discounts">کل تخفیف‌ها</string>
+    <string name="customers_total_debts">مجموع بدهی‌ها</string>
+    <string name="customers_search_hint">جستجوی مشتری (نام، شماره تماس، آدرس)...</string>
+    <string name="customers_add_button">افزودن مشتری</string>
+    <string name="customers_edit_title">ویرایش اطلاعات مشتری</string>
+    <string name="customers_label_name">نام و نام خانوادگی</string>
+    <string name="customers_label_phone">شماره تماس</string>
+    <string name="customers_label_address">آدرس</string>
+    <string name="customers_label_note">یادداشت (کد ملی، توضیحات...)</string>
+    <string name="customers_save_button">ذخیره مشتری</string>
+    <string name="customers_error_name">وارد کردن نام مشتری الزامی است</string>
+    <string name="customers_empty_title">هنوز مشتری ثبت نشده است</string>
+    <string name="customers_empty_subtitle">مشتریان خود را همراه با شماره تماس و آدرس ثبت کنید تا سابقه خرید، میزان تخفیف‌ها و بدهی‌های هر مشتری به‌صورت خودکار ثبت و پیگیری شود.</string>
+    <string name="customer_history_title">تاریخچه خرید مشتری</string>
+    <string name="customer_history_empty">این مشتری هنوز خریدی ثبت نکرده است</string>
+    <string name="customer_purchase_count_format">%1$s خرید</string>
+    <string name="customer_settle_debt">ثبت پرداخت بدهی</string>
+    <string name="customer_settle_debt_hint">مبلغ دریافتی بابت بدهی</string>
+    <string name="customer_debt_zero">تسویه شده</string>
+
+    <!-- Pricing / Calculator Inside Warehouse -->
+    <string name="label_cash_price">قیمت فروش نقدی</string>
+    <string name="label_installment_price">قیمت فروش اقساطی</string>
+    <string name="label_installment_badge_format">+%1$s٪</string>
+    <string name="label_installment_added_format">افزایش اقساطی: %1$s %2$s</string>
+    <string name="label_total_cost">بهای تمام‌شده</string>
+    <string name="label_net_profit">سود خالص واحد</string>
+    <string name="label_profit_percent_format">%1$s٪ روی تمام‌شده</string>
+    <string name="label_gross_margin_format">%1$s٪ حاشیه فروش</string>
+    <string name="warehouse_calc_section_title">محاسبه‌گر هوشمند قیمت کالا</string>
+    <string name="label_product_name">نام کالا</string>
+    <string name="placeholder_product_name">مثلاً: گوشی موبایل یا لوازم خانگی</string>
+    <string name="label_product_category">دسته‌بندی کالا</string>
+    <string name="placeholder_product_category">مثلاً: موبایل، پوشاک، لوازم خانگی...</string>
+    <string name="label_purchase_price">مبلغ خرید</string>
+    <string name="placeholder_purchase_price">مثلاً ۱۰٬۰۰۰٬۰۰۰</string>
+    <string name="label_freight_percent">درصد کرایه و حمل</string>
+    <string name="placeholder_freight_percent">مثلاً ۵</string>
+    <string name="label_freight_equivalent_format">معادل کرایه: %1$s %2$s</string>
+    <string name="label_margin_value">مقدار نهایی مارجین کالا</string>
+    <string name="label_margin_percent_markup">درصد سود روی بهای تمام‌شده</string>
+    <string name="label_margin_percent_gross">درصد حاشیه سود از فروش</string>
+    <string name="placeholder_margin_amount">مثلاً ۱٬۵۰۰٬۰۰۰</string>
+    <string name="placeholder_margin_percent">مثلاً ۱۵</string>
+
+    <!-- Margin Mode Segments -->
+    <string name="margin_mode_amount">مبلغ ثابت</string>
+    <string name="margin_mode_markup">درصد سود</string>
+    <string name="margin_mode_gross">مارجین ٪</string>
+
+    <!-- Validation -->
+    <string name="error_gross_margin_limit">درصد مارجین فروش باید کمتر از ۱۰۰ باشد</string>
+    <string name="error_warehouse_required">نام کالا و مبلغ خرید معتبر الزامی است</string>
+
+    <!-- Installment Planner (4 & 6 only) -->
+    <string name="section_installment_plan_title">طرح اقساط (۴ و ۶ قسطه)</string>
+    <string name="label_down_payment">پیش‌پرداخت (اختیاری)</string>
+    <string name="label_monthly_payment">مبلغ هر قسط</string>
+    <string name="label_installments_count_format">%1$s قسطه</string>
+
+    <!-- Sale fields -->
+    <string name="label_sale_quantity">تعداد فروش</string>
+    <string name="sale_type_cash">نقدی</string>
+    <string name="sale_type_installment">اقساطی</string>
+    <string name="label_customer_note">یادداشت فاکتور (اختیاری)</string>
+    <string name="placeholder_customer_note">توضیح اضافی فاکتور...</string>
+    <string name="label_invoice_total">مبلغ کل تراکنش</string>
+    <string name="label_invoice_profit">سود این تراکنش</string>
+    <string name="chip_date_today">امروز</string>
+    <string name="chip_date_yesterday">دیروز</string>
+    <string name="quick_tx_auto_datetime_format">ثبت خودکار: %1$s • ساعت %2$s</string>
+
+    <!-- Warehouse Screen & Valuation -->
+    <string name="warehouse_summary_title">موجودی ارزشی و عددی انبار</string>
+    <string name="warehouse_total_products_format">%1$s کالا</string>
+    <string name="warehouse_total_stock_format">موجودی کل: %1$s عدد</string>
+    <string name="warehouse_total_buy_value">ارزش خرید موجودی انبار</string>
+    <string name="warehouse_total_sell_value">ارزش فروش موجودی انبار</string>
+    <string name="warehouse_potential_profit">سود بالقوه موجودی</string>
+    <string name="warehouse_item_stock_value_format">ارزش موجودی: %1$s %2$s</string>
+    <string name="warehouse_search_hint">جستجو در انبار (نام، دسته‌بندی، تاریخ)...</string>
+    <string name="warehouse_add_product">افزودن کالا</string>
+    <string name="warehouse_edit_product">ویرایش و قیمت‌گذاری کالا</string>
+    <string name="warehouse_label_purchase_date">تاریخ خرید (شمسی)</string>
+    <string name="warehouse_label_stock">تعداد موجودی انبار</string>
+    <string name="warehouse_label_note">توضیح کالا (اختیاری)</string>
+    <string name="warehouse_stock_badge_format">موجودی: %1$s</string>
+    <string name="warehouse_low_stock_badge_format">موجودی کم: %1$s</string>
+    <string name="warehouse_out_of_stock">ناموجود</string>
+    <string name="warehouse_quick_sell">افزودن به سبد</string>
+    <string name="warehouse_empty_title">انبار شما خالی است</string>
+    <string name="warehouse_empty_subtitle">کالاها را با دسته‌بندی، تاریخ خرید، مبلغ خرید، درصد کرایه و مارجین در انبار ثبت کنید تا قیمت فروش و ارزش انبار به‌صورت خودکار محاسبه شود.</string>
+    <string name="action_save_product">ذخیره کالا در انبار</string>
+
+    <!-- Transactions Screen -->
+    <string name="transactions_summary_title">خلاصه کل تراکنش‌ها</string>
+    <string name="transactions_summary_meta_format">%1$s تراکنش • %2$s عدد</string>
+    <string name="sales_total_revenue">جمع کل فروش</string>
+    <string name="sales_total_cash">فروش نقدی</string>
+    <string name="sales_total_installment">فروش اقساطی / غیرنقدی</string>
+    <string name="sales_total_cost">جمع بهای تمام‌شده</string>
+    <string name="sales_total_profit">جمع کل سود خالص</string>
+    <string name="sales_daily_total_label">جمع روزانه</string>
+    <string name="sales_daily_revenue">فروش روز</string>
+    <string name="sales_daily_profit">سود روز</string>
+    <string name="sales_daily_units_format">%1$s عدد</string>
+    <string name="sales_unit_price_format">فی واحد: %1$s %2$s</string>
+    <string name="sales_qty_badge_format">%1$s عدد</string>
+    <string name="transactions_search_hint">جستجو در تراکنش‌ها (کالا، مشتری، تاریخ)...</string>
+    <string name="sales_filter_all">همه</string>
+    <string name="sales_filter_today">امروز</string>
+    <string name="sales_filter_cash">نقدی</string>
+    <string name="sales_filter_installment">اقساطی</string>
+    <string name="transactions_empty_title">هنوز تراکنشی ثبت نشده است</string>
+    <string name="transactions_empty_subtitle">از تب «ثبت فروش» کالاها را به سبد خرید اضافه کنید و تراکنش را با تاریخ و ساعت دقیق ثبت کنید.</string>
+    <string name="sales_item_unnamed">کالای بدون نام</string>
+    <string name="action_share_ledger_summary">اشتراک جمع کل</string>
+    <string name="action_share_daily_report">اشتراک گزارش روز</string>
+    <string name="action_clear_transactions">پاک کردن همه</string>
+    <string name="action_export_pdf">PDF</string>
+
+    <!-- Actions & Settings -->
+    <string name="action_share_quote">اشتراک‌گذاری</string>
+    <string name="action_reset">پاک کردن</string>
+    <string name="action_settings">تنظیمات</string>
+    <string name="action_close">بستن</string>
+    <string name="action_reset_default_rate">بازگشت به ۱۷٪ پیش‌فرض</string>
+
+    <!-- Settings Sheet -->
+    <string name="settings_title">تنظیمات Seller</string>
+    <string name="settings_theme_title">تم نمایش (لایت / دارک / پیور بلک)</string>
+    <string name="theme_mode_light">لایت</string>
+    <string name="theme_mode_dark">دارک</string>
+    <string name="theme_mode_amoled">پیور بلک</string>
+    <string name="settings_accent_title">رنگ اصلی برنامه (۹ رنگ)</string>
+    <string name="settings_low_stock_title">حد هشدار موجودی کم انبار</string>
+    <string name="settings_low_stock_subtitle">وقتی موجودی کالا کمتر از این عدد شود، در داشبورد هشدار نمایش داده می‌شود</string>
+    <string name="settings_low_stock_unit_format">کمتر از %1$s عدد</string>
+    <string name="settings_installment_toggle_title">فروش اقساطی فعال باشد</string>
+    <string name="settings_installment_toggle_subtitle">نمایش قیمت اقساطی و محاسبه ۴ و ۶ قسطه</string>
+    <string name="settings_currency_title">واحد پولی</string>
+    <string name="settings_installment_rate_title">درصد افزایش فروش اقساطی</string>
+    <string name="settings_installment_rate_hint">پیش‌فرض استاندارد ۱۷٪ روی قیمت فروش نقدی است</string>
+    <string name="settings_digits_title">نمایش اعداد</string>
+    <string name="settings_digits_persian">فارسی (۱۲۳)</string>
+    <string name="settings_digits_latin">انگلیسی (123)</string>
+    <string name="settings_store_profile_title">مشخصات فروشگاه (برای درج در فاکتور)</string>
+    <string name="settings_store_profile_subtitle">نام، لوگو، شماره تماس و آدرس فروشگاه روی فاکتور PDF چاپ می‌شود</string>
+    <string name="settings_store_name_label">نام فروشگاه</string>
+    <string name="settings_store_name_placeholder">مثلاً فروشگاه دیجیتال پارس</string>
+    <string name="settings_store_phone_label">شماره تماس فروشگاه</string>
+    <string name="settings_store_address_label">آدرس فروشگاه</string>
+    <string name="settings_store_pick_logo">انتخاب لوگوی فروشگاه</string>
+    <string name="settings_store_change_logo">تغییر لوگو</string>
+    <string name="settings_store_remove_logo">حذف لوگو</string>
+    <string name="settings_store_save_button">ذخیره مشخصات فروشگاه</string>
+    <string name="snackbar_store_saved">مشخصات فروشگاه ذخیره شد و روی فاکتورها اعمال می‌شود</string>
+
+    <!-- Compact Settings Sections, Firebase Firestore & Google Drive Cloud Backup -->
+    <string name="settings_section_cloud_title">حساب گوگل و همگام‌سازی ابری</string>
+    <string name="settings_section_cloud_disconnected">متصل نیست • ورود با گوگل</string>
+    <string name="settings_section_cloud_connected_format">متصل: %1$s</string>
+    <string name="settings_section_store_title">مشخصات فروشگاه و فاکتور</string>
+    <string name="settings_section_store_unset">ثبت نام، لوگو، شماره و آدرس</string>
+    <string name="settings_section_appearance_title">انتخاب تم و رنگ برنامه</string>
+    <string name="settings_section_sales_stock_title">فروش اقساطی و هشدار انبار</string>
+    <string name="settings_section_currency_digits_title">واحد پولی و نمایش اعداد</string>
+    <string name="settings_section_sales_summary_on_format">اقساط %1$s٪ • هشدار کمتر از %2$s عدد</string>
+    <string name="settings_section_sales_summary_off_format">اقساط خاموش • هشدار کمتر از %1$s عدد</string>
+    <string name="cloud_signin_description">با ورود به حساب گوگل، تمام اطلاعات انبار، مشتریان، تأمین‌کنندگان، تراکنش‌ها، هزینه‌ها و تنظیمات فروشگاه به‌صورت لحظه‌ای در پایگاه داده ابری (Firestore) ذخیره و همگام‌سازی می‌شوند و همچنین می‌توانید در گوگل درایو پشتیبان بگیرید.</string>
+    <string name="cloud_signin_google_button">ورود با حساب گوگل</string>
+    <string name="cloud_signout_button">خروج از حساب گوگل</string>
+    <string name="cloud_firestore_active_badge">همگام‌سازی زنده Firestore فعال</string>
+    <string name="cloud_firestore_inactive_badge">برای همگام‌سازی زنده Firestore دوباره وارد شوید</string>
+    <string name="cloud_firestore_sync_now_button">همگام‌سازی فوری با پایگاه داده ابری</string>
+    <string name="cloud_firestore_restore_button">دریافت اطلاعات از پایگاه داده ابری</string>
+    <string name="cloud_firestore_restore_confirm_title">دریافت اطلاعات از پایگاه داده ابری؟</string>
+    <string name="cloud_firestore_restore_confirm_body">با دریافت اطلاعات از پایگاه داده ابری (Firestore)، داده‌های فعلی این دستگاه با اطلاعات ذخیره‌شده در حساب شما جایگزین می‌شود. آیا مطمئن هستید؟</string>
+    <string name="cloud_backup_now_button">ذخیره پشتیبان در گوگل درایو</string>
+    <string name="cloud_restore_button">بازیابی از گوگل درایو</string>
+    <string name="cloud_last_backup_format">آخرین همگام‌سازی/پشتیبان ابری: %1$s</string>
+    <string name="cloud_no_backup_yet">هنوز همگام‌سازی یا پشتیبان ابری ثبت نشده است</string>
+    <string name="cloud_connected_badge">متصل به حساب ابری گوگل</string>
+    <string name="cloud_working_label">در حال همگام‌سازی ابری...</string>
+    <string name="cloud_restore_confirm_title">بازیابی اطلاعات از گوگل درایو؟</string>
+    <string name="cloud_restore_confirm_body">با بازیابی، اطلاعات فعلی انبار، مشتریان و تراکنش‌ها با آخرین نسخه ذخیره‌شده در گوگل درایو جایگزین می‌شود. آیا مطمئن هستید؟</string>
+    <string name="cloud_restore_confirm_action">بله، بازیابی کن</string>
+    <string name="action_cancel">انصراف</string>
+    <string name="snackbar_google_signed_in">اتصال به حساب گوگل و پایگاه داده ابری انجام شد</string>
+    <string name="snackbar_google_signed_out">از حساب گوگل خارج شدید</string>
+    <string name="snackbar_firestore_sync_success">اطلاعات با پایگاه داده ابری همگام‌سازی شد</string>
+    <string name="snackbar_firestore_restore_success">اطلاعات با موفقیت از پایگاه داده ابری دریافت شد</string>
+    <string name="snackbar_firestore_empty">هنوز اطلاعاتی برای این حساب در پایگاه داده ابری ذخیره نشده است</string>
+    <string name="snackbar_cloud_backup_success">پشتیبان ابری با موفقیت در گوگل درایو ذخیره شد</string>
+    <string name="snackbar_cloud_restore_success">اطلاعات با موفقیت از گوگل درایو بازیابی شد</string>
+    <string name="snackbar_cloud_no_backup">هنوز فایل پشتیبانی در گوگل درایو شما یافت نشد</string>
+    <string name="snackbar_cloud_auth_cancelled">ورود به حساب گوگل لغو شد</string>
+    <string name="snackbar_cloud_error_format">خطا در ارتباط ابری: %1$s</string>
+
+    <!-- 9 Curated Minimalist Accent Colors -->
+    <string name="accent_black">مشکی</string>
+    <string name="accent_white">سفید</string>
+    <string name="accent_royal_blue">آبی رویال</string>
+    <string name="accent_turquoise">فیروزه‌ای</string>
+    <string name="accent_emerald">زمردی</string>
+    <string name="accent_violet">بنفش</string>
+    <string name="accent_rose">رز سرخابی</string>
+    <string name="accent_coral">مرجانی</string>
+    <string name="accent_amber">کهربایی</string>
+
+    <!-- Currencies -->
+    <string name="currency_toman">تومان</string>
+    <string name="currency_rial">ریال</string>
+    <string name="currency_usd">دلار</string>
+
+    <!-- Snackbar / Feedback -->
+    <string name="snackbar_recorded_tx">تراکنش با تاریخ و ساعت ثبت شد و از انبار کسر گردید</string>
+    <string name="snackbar_saved_warehouse">کالا و قیمت‌گذاری در انبار ذخیره شد</string>
+    <string name="snackbar_saved_customer">اطلاعات مشتری ذخیره شد</string>
+    <string name="snackbar_debt_paid">پرداخت بدهی مشتری ثبت شد</string>
+    <string name="snackbar_added_to_cart">به سبد خرید اضافه شد</string>
+    <string name="snackbar_out_of_stock">موجودی این کالا در انبار به اتمام رسیده است</string>
+    <string name="snackbar_stock_limit_reached">بیشتر از موجودی انبار قابل افزودن به سبد نیست</string>
+    <string name="snackbar_tx_deleted_restored">تراکنش حذف شد و موجودی به انبار بازگشت</string>
+    <string name="snackbar_pdf_ready">فاکتور PDF آماده اشتراک‌گذاری شد</string>
+    <string name="snackbar_pdf_error">خطا در ساخت فایل PDF</string>
+    <string name="snackbar_deleted_item">حذف انجام شد</string>
+
+    <!-- Confirmations & Empty Filters -->
+    <string name="confirm_delete_title">تأیید حذف</string>
+    <string name="confirm_delete_product_body">آیا از حذف کالای «%1$s» از انبار مطمئن هستید؟</string>
+    <string name="confirm_delete_tx_body">با حذف تراکنش «%1$s»، تعداد فروخته‌شده مجدداً به موجودی انبار بازمی‌گردد. ادامه می‌دهید؟</string>
+    <string name="confirm_clear_all_tx_title">پاک کردن تمام تراکنش‌ها؟</string>
+    <string name="confirm_clear_all_tx_body">تمام تاریخچه تراکنش‌ها به صورت دائمی پاک می‌شود. آیا مطمئن هستید؟</string>
+    <string name="action_confirm_delete">بله، حذف کن</string>
+    <string name="empty_filter_title">نتیجه‌ای یافت نشد</string>
+    <string name="empty_filter_subtitle">با فیلتر یا عبارت جستجوی فعلی موردی پیدا نشد.</string>
+    <string name="action_clear_filters">پاک کردن فیلترها</string>
+    <string name="pos_debt_requires_customer">برای ثبت بدهی، ابتدا یک مشتری از لیست بالا انتخاب کنید</string>
+    <string name="dashboard_inventory_value_label">ارزش فروش انبار</string>
+    <string name="dashboard_profit_margin_ring_label">حاشیه سود</string>
+    <string name="dashboard_new_sale_cta">+ ثبت فروش</string>
+    <string name="dashboard_badge_cash">نقدی</string>
+    <string name="dashboard_badge_installment">اقساطی</string>
+
+    <!-- Dashboard From/To Date Range & Store Profile Switcher -->
+    <string name="dashboard_from_to_title">از تاریخ تا تاریخ</string>
+    <string name="dashboard_from_date_label">از تاریخ</string>
+    <string name="dashboard_to_date_label">تا تاریخ</string>
+    <string name="store_sheet_title">پروفایل فروشگاه</string>
+    <string name="store_profile_unnamed">فروشگاه بدون نام</string>
+    <string name="store_active_badge">فروشگاه فعال</string>
+    <string name="store_edit_button">ویرایش</string>
+    <string name="store_edit_title">ویرایش اطلاعات فروشگاه</string>
+    <string name="store_info_not_set">ثبت نشده</string>
+    <string name="store_list_title">فروشگاه‌های من</string>
+    <string name="store_add_new_button">افزودن فروشگاه جدید</string>
+    <string name="store_add_new_title">ثبت فروشگاه جدید</string>
+    <string name="store_create_save_button">ثبت و فعال‌سازی فروشگاه</string>
+    <string name="store_error_name_required">وارد کردن نام فروشگاه الزامی است</string>
+    <string name="confirm_delete_store_body">آیا از حذف فروشگاه «%1$s» از فهرست مطمئن هستید؟</string>
+    <string name="snackbar_store_added">فروشگاه جدید با موفقیت ثبت و فعال شد</string>
+    <string name="snackbar_store_switched">فروشگاه فعال تغییر یافت</string>
+
+    <!-- Supplier, Credit Purchase & Payables / Receivables -->
+    <string name="warehouse_label_supplier">نام تأمین‌کننده (اختیاری)</string>
+    <string name="warehouse_placeholder_supplier">مثلاً شرکت پخش سپهر یا آقای محمدی</string>
+    <string name="warehouse_supplier_prefix">تأمین‌کننده: %1$s</string>
+    <string name="warehouse_purchase_type_title">نوع خرید از تأمین‌کننده</string>
+    <string name="purchase_type_cash">نقدی</string>
+    <string name="purchase_type_credit">مدت‌دار</string>
+    <string name="warehouse_credit_duration_label">مدت زمان تسویه (روز)</string>
+    <string name="warehouse_credit_duration_placeholder">مثلاً ۳۰</string>
+    <string name="warehouse_credit_days_chip_format">%1$s روز</string>
+    <string name="warehouse_due_date_label">تاریخ تسویه (سررسید)</string>
+    <string name="warehouse_credit_total_format">مبلغ کل خرید مدت‌دار: %1$s %2$s</string>
+    <string name="warehouse_credit_settled_toggle">این خرید با تأمین‌کننده تسویه شده است</string>
+    <string name="warehouse_badge_credit_due_format">سررسید: %1$s</string>
+    <string name="warehouse_badge_credit_overdue_format">سررسید شده • %1$s</string>
+    <string name="warehouse_badge_credit_settled">مدت‌دار • تسویه شد</string>
+    <string name="warehouse_settle_supplier_btn">ثبت تسویه</string>
+    <string name="snackbar_supplier_settled">تسویه با تأمین‌کننده با موفقیت ثبت شد</string>
+    <string name="warehouse_search_hint_extended">جستجو در انبار (کالا، دسته، تأمین‌کننده، تاریخ)...</string>
+
+    <!-- Dashboard Payables & Receivables -->
+    <string name="dashboard_debt_section_title">بدهکاری و بستانکاری</string>
+    <string name="dashboard_receivables_title">بستانکاری</string>
+    <string name="dashboard_receivables_subtitle">طلب از مشتریان (%1$s نفر)</string>
+    <string name="dashboard_receivables_none">بدون طلب باز</string>
+    <string name="dashboard_payables_title">بدهکاری</string>
+    <string name="dashboard_payables_subtitle">بدهی به تأمین‌کنندگان (%1$s مورد)</string>
+    <string name="dashboard_payables_none">بدون بدهی باز</string>
+    <string name="dashboard_overdue_debt_title">بدهی سررسید شده</string>
+    <string name="dashboard_upcoming_debt_title">بدهی در راه</string>
+    <string name="dashboard_debt_items_count_format">%1$s مورد</string>
+    <string name="dashboard_debt_next_due_format">نزدیک‌ترین: %1$s</string>
+    <string name="dashboard_payables_sheet_title">بدهی‌های مدت‌دار به تأمین‌کنندگان</string>
+    <string name="dashboard_payables_filter_all">همه</string>
+    <string name="dashboard_payables_filter_overdue">سررسید شده</string>
+    <string name="dashboard_payables_filter_upcoming">در راه</string>
+    <string name="dashboard_payables_empty">در این بخش بدهی باز به تأمین‌کنندگان وجود ندارد.</string>
+    <string name="dashboard_days_overdue_format">%1$s روز گذشته</string>
+    <string name="dashboard_due_today_label">سررسید امروز</string>
+    <string name="dashboard_days_remaining_format">%1$s روز مانده</string>
+    <string name="dashboard_supplier_unknown">تأمین‌کننده ثبت نشده</string>
+
+    <!-- Payment Gateways & Commission Fees -->
+    <string name="settings_section_gateways_title">درگاه‌های پرداخت و کارمزد</string>
+    <string name="settings_section_gateways_summary_format">%1$s درگاه فعال از %2$s مورد</string>
+    <string name="settings_gateways_description">درگاه‌های فعال در زمان ثبت فروش نمایش داده می‌شوند. درصد کارمزد هر درگاه به‌صورت خودکار از سود کسر می‌شود.</string>
+    <string name="settings_gateway_fee_badge_format">کارمزد %1$s٪</string>
+    <string name="settings_gateway_fee_free">بدون کارمزد</string>
+    <string name="settings_gateway_fee_label">نرخ کارمزد (٪)</string>
+    <string name="settings_gateway_add_title">افزودن درگاه پرداخت جدید</string>
+    <string name="settings_gateway_name_label">نام درگاه پرداخت</string>
+    <string name="settings_gateway_name_placeholder">مثلاً پوز بانک ملت، تارا یا پی‌پینگ</string>
+    <string name="settings_gateway_add_button">افزودن درگاه</string>
+    <string name="settings_gateway_edit_fee_title">تنظیم کارمزد %1$s</string>
+    <string name="settings_gateway_save_fee">ذخیره کارمزد</string>
+    <string name="snackbar_gateway_added">درگاه پرداخت جدید اضافه شد</string>
+    <string name="snackbar_gateway_fee_saved">نرخ کارمزد درگاه ذخیره شد</string>
+    <string name="pos_gateway_section_title">روش / درگاه پرداخت</string>
+    <string name="pos_gateway_empty_hint">هیچ درگاهی فعال نیست؛ از تنظیمات حداقل یک درگاه را فعال کنید.</string>
+    <string name="pos_gateway_fee_preview_format">کارمزد درگاه (%1$s • %2$s٪)</string>
+    <string name="dashboard_gateway_fees_label">کارمزد درگاه‌ها</string>
+    <string name="tx_gateway_label">درگاه پرداخت</string>
+    <string name="tx_gateway_fee_label">کارمزد درگاه</string>
+    <string name="tx_gateway_fee_with_pct_format">کارمزد درگاه (%1$s٪)</string>
+    <string name="customer_open_details_button">مشاهده تاریخچه و تسویه بدهی</string>
+
+    <!-- Side Navigation Drawer (Right-Side Menu) -->
+    <string name="nav_suppliers">تأمین‌کنندگان</string>
+    <string name="nav_purchase_invoices">ثبت فاکتور خرید</string>
+    <string name="drawer_menu_title">منوی امکانات</string>
+    <string name="drawer_section_management">مدیریت فروشگاه</string>
+    <string name="drawer_section_system">تنظیمات و ظاهر</string>
+    <string name="drawer_warehouse_subtitle">کالاها، موجودی و قیمت‌گذاری</string>
+    <string name="drawer_customers_subtitle">فهرست مشتریان، خریدها و بدهی‌ها</string>
+    <string name="drawer_suppliers_subtitle">فهرست تأمین‌کنندگان، خریدها و بدهی‌ها</string>
+    <string name="drawer_purchase_invoice_subtitle">ورود کالا و به‌روزرسانی خودکار موجودی انبار</string>
+    <string name="drawer_settings_subtitle">انتخاب تم، رنگ، ستون‌ها، درگاه‌ها و بکاپ</string>
+    <string name="drawer_manage_stores">پروفایل و فروشگاه‌ها</string>
+    <string name="drawer_low_stock_badge_format">%1$s کمبود</string>
+
+    <!-- POS Grid Columns Setting -->
+    <string name="settings_pos_columns_title">تعداد ستون کالاها در ثبت سفارش</string>
+    <string name="settings_pos_columns_subtitle">نمایش محصولات در صفحه ثبت سفارش بین ۱ تا ۳ ستون</string>
+    <string name="settings_pos_column_option_format">%1$s ستون</string>
+
+    <!-- Suppliers Screen -->
+    <string name="suppliers_summary_title">خلاصه تأمین‌کنندگان</string>
+    <string name="suppliers_total_count_format">%1$s تأمین‌کننده</string>
+    <string name="suppliers_total_purchases">مجموع خریدها</string>
+    <string name="suppliers_total_debt">بدهی باز</string>
+    <string name="suppliers_overdue_debt">سررسید شده</string>
+    <string name="suppliers_search_hint">جستجوی تأمین‌کننده (نام، تماس، آدرس)...</string>
+    <string name="suppliers_add_button">افزودن تأمین‌کننده</string>
+    <string name="suppliers_edit_title">ویرایش تأمین‌کننده</string>
+    <string name="suppliers_label_name">نام تأمین‌کننده یا شرکت پخش</string>
+    <string name="suppliers_label_phone">شماره تماس</string>
+    <string name="suppliers_label_address">آدرس</string>
+    <string name="suppliers_label_note">یادداشت (شماره کارت، توضیحات...)</string>
+    <string name="suppliers_save_button">ذخیره تأمین‌کننده</string>
+    <string name="suppliers_error_name">وارد کردن نام تأمین‌کننده الزامی است</string>
+    <string name="suppliers_empty_title">هنوز تأمین‌کننده‌ای ثبت نشده است</string>
+    <string name="suppliers_empty_subtitle">تأمین‌کنندگان و شرکت‌های پخش خود را ثبت کنید تا سوابق فاکتورهای خرید و بدهی‌های مدت‌دار به‌صورت جداگانه مدیریت شوند.</string>
+    <string name="supplier_open_details_button">مشاهده سوابق خرید و تسویه بدهی</string>
+    <string name="supplier_history_title">سابقه فاکتورها و کالاهای تأمین‌کننده</string>
+    <string name="supplier_history_empty">هنوز فاکتور یا خریدی برای این تأمین‌کننده ثبت نشده است</string>
+    <string name="supplier_settle_debt">ثبت پرداخت بدهی</string>
+    <string name="supplier_settle_debt_hint">مبلغ پرداختی به تأمین‌کننده</string>
+    <string name="supplier_save_profile_first">تکمیل پروفایل تأمین‌کننده</string>
+    <string name="snackbar_saved_supplier">اطلاعات تأمین‌کننده ذخیره شد</string>
+    <string name="snackbar_supplier_payment_recorded">پرداخت بدهی تأمین‌کننده ثبت شد</string>
+
+    <!-- Purchase Invoices Screen -->
+    <string name="purchase_invoices_summary_title">فاکتورهای خرید انبار</string>
+    <string name="purchase_invoices_count_format">%1$s فاکتور</string>
+    <string name="purchase_invoices_total_amount">جمع کل خریدها</string>
+    <string name="purchase_invoices_open_credit">بدهی مدت‌دار باز</string>
+    <string name="purchase_invoices_add_button">ثبت فاکتور خرید</string>
+    <string name="purchase_invoices_search_hint">جستجوی فاکتور (شماره، تأمین‌کننده، نام کالا)...</string>
+    <string name="purchase_invoices_empty_title">هنوز فاکتور خریدی ثبت نشده است</string>
+    <string name="purchase_invoices_empty_subtitle">با ثبت فاکتور خرید، موجودی کالاهای انبار به‌صورت خودکار افزایش می‌یابد و در صورت خرید مدت‌دار، بدهی تأمین‌کننده نیز ثبت می‌شود.</string>
+    <string name="purchase_editor_title">ثبت فاکتور خرید جدید</string>
+    <string name="purchase_supplier_section">تأمین‌کننده فاکتور</string>
+    <string name="purchase_supplier_custom_hint">نام تأمین‌کننده (یا انتخاب از بالا)</string>
+    <string name="purchase_date_label">تاریخ فاکتور خرید (شمسی)</string>
+    <string name="purchase_items_section">اقلام فاکتور خرید</string>
+    <string name="purchase_add_existing_btn">انتخاب از انبار</string>
+    <string name="purchase_add_new_btn">کالای جدید</string>
+    <string name="purchase_pick_product_title">انتخاب کالا از انبار</string>
+    <string name="purchase_new_product_title">تعریف کالای جدید در فاکتور</string>
+    <string name="purchase_qty_label">تعداد ورودی</string>
+    <string name="purchase_unit_buy_label">قیمت خرید واحد</string>
+    <string name="purchase_unit_sell_label">قیمت فروش نقدی (اختیاری)</string>
+    <string name="purchase_add_line_confirm">افزودن به فاکتور</string>
+    <string name="purchase_update_prices_toggle">به‌روزرسانی قیمت خرید کالاهای موجود انبار</string>
+    <string name="purchase_note_label">توضیحات فاکتور خرید (اختیاری)</string>
+    <string name="purchase_total_label">مبلغ کل فاکتور خرید</string>
+    <string name="purchase_confirm_save">ثبت فاکتور و افزایش موجودی انبار</string>
+    <string name="purchase_error_no_items">حداقل یک کالا به فاکتور خرید اضافه کنید</string>
+    <string name="purchase_lines_count_format">%1$s قلم • %2$s عدد</string>
+    <string name="purchase_settled_badge">تسویه شده</string>
+    <string name="purchase_settle_invoice_btn">ثبت تسویه فاکتور</string>
+    <string name="confirm_delete_purchase_invoice_body">با حذف فاکتور خرید «%1$s»، موجودی اقلام ثبت‌شده در این فاکتور از انبار کسر می‌شود. ادامه می‌دهید؟</string>
+    <string name="snackbar_purchase_invoice_saved">فاکتور خرید ثبت شد و موجودی انبار به‌روزرسانی گردید</string>
+    <string name="snackbar_purchase_invoice_deleted">فاکتور خرید حذف شد و موجودی انبار اصلاح گردید</string>
+    <string name="snackbar_purchase_invoice_settled">تسویه فاکتور خرید ثبت شد</string>
+
+    <!-- Dashboard Chart Multi-Series Toggles -->
+    <string name="chart_series_cash">فروش نقدی</string>
+    <string name="chart_series_installment">فروش قسطی</string>
+    <string name="chart_series_profit">سود خالص</string>
+    <string name="chart_series_fees">کارمزد</string>
+    <string name="chart_series_tx_count">تعداد تراکنش‌ها</string>
+    <string name="dashboard_chart_select_hint">روی گزینه‌ها بزنید تا روی نمودار روشن یا خاموش شوند</string>
+
+    <!-- Transactions Filters -->
+    <string name="transactions_filter_gateway_all">همه درگاه‌ها</string>
+    <string name="transactions_filter_date_clear">پاک کردن تاریخ</string>
+    <string name="transactions_filter_gateways_title">فیلتر درگاه‌ها</string>
+
+    <!-- Store Website & Social Media Links -->
+    <string name="settings_store_website_label">وب‌سایت فروشگاه (اختیاری)</string>
+    <string name="settings_store_website_placeholder">مثلاً https://myshop.ir</string>
+    <string name="settings_store_socials_title">شبکه‌های اجتماعی فروشگاه</string>
+    <string name="settings_store_social_platform_label">شبکه اجتماعی</string>
+    <string name="settings_store_social_handle_label">آیدی یا لینک صفحه</string>
+    <string name="settings_store_social_handle_placeholder">مثلاً @myshop یا لینک کانال</string>
+    <string name="settings_store_social_add_button">افزودن شبکه اجتماعی</string>
+    <string name="settings_store_saved_banner">مشخصات فروشگاه با موفقیت ذخیره شد</string>
+    <string name="social_platform_instagram">اینستاگرام</string>
+    <string name="social_platform_telegram">تلگرام</string>
+    <string name="social_platform_whatsapp">واتساپ</string>
+    <string name="social_platform_bale">بله</string>
+
+    <!-- Received Funding (فاند دریافتی) -->
+    <string name="nav_funding">فاند دریافتی</string>
+    <string name="drawer_funding_subtitle">مدیریت سرمایه، وام، سود و اقساط ماهانه</string>
+    <string name="funding_source_individual">حقیقی</string>
+    <string name="funding_source_legal">حقوقی</string>
+    <string name="funding_summary_title">خلاصه فاند و سرمایه دریافتی</string>
+    <string name="funding_total_principal">مجموع اصل فاند</string>
+    <string name="funding_total_remaining">باقیمانده بازپرداخت</string>
+    <string name="funding_active_count_format">%1$s مورد فعال</string>
+    <string name="funding_add_button">ثبت فاند جدید</string>
+    <string name="funding_edit_title">ویرایش فاند دریافتی</string>
+    <string name="funding_empty_title">هنوز فاند دریافتی ثبت نشده است</string>
+    <string name="funding_empty_subtitle">سرمایه یا وام دریافتی از اشخاص حقیقی یا حقوقی را با مبلغ، تعداد اقساط ماهانه و درصد سود ثبت و پیگیری کنید.</string>
+    <string name="funding_title_label">عنوان یا نام ارائه‌دهنده فاند</string>
+    <string name="funding_title_placeholder">مثلاً صندوق نوآوری یا شریک تجاری</string>
+    <string name="funding_source_type_label">نوع تأمین‌کننده</string>
+    <string name="funding_amount_label">مبلغ اصل فاند</string>
+    <string name="funding_months_label">تعداد اقساط (ماه)</string>
+    <string name="funding_interest_label">درصد سود (٪)</string>
+    <string name="funding_date_label">تاریخ دریافت (شمسی)</string>
+    <string name="funding_note_label">توضیحات (اختیاری)</string>
+    <string name="funding_save_button">ذخیره فاند</string>
+    <string name="funding_error_required">عنوان، مبلغ معتبر و تعداد اقساط الزامی است</string>
+    <string name="funding_monthly_label">قسط ماهانه</string>
+    <string name="funding_total_repay_label">کل بازپرداخت</string>
+    <string name="funding_remaining_label">باقیمانده</string>
+    <string name="funding_interest_badge_format">سود %1$s٪</string>
+    <string name="funding_months_badge_format">%1$s ماهه</string>
+    <string name="funding_paid_progress_format">%1$s از %2$s قسط پرداخت شد</string>
+    <string name="funding_pay_one_installment">ثبت پرداخت ۱ قسط</string>
+    <string name="funding_fully_paid_badge">تسویه کامل</string>
+    <string name="confirm_delete_funding_body">آیا از حذف فاند «%1$s» مطمئن هستید؟</string>
+    <string name="snackbar_funding_saved">فاند دریافتی با موفقیت ذخیره شد</string>
+    <string name="snackbar_funding_installment_paid">پرداخت ۱ قسط با موفقیت ثبت شد</string>
+    <string name="snackbar_funding_deleted">فاند دریافتی حذف شد</string>
+
+    <!-- Store Expenses (ثبت هزینه‌های فروشگاه) -->
+    <string name="nav_expenses">ثبت هزینه‌های فروشگاه</string>
+    <string name="drawer_expenses_subtitle">اجاره، قبوض، حقوق، تبلیغات و سایر هزینه‌ها</string>
+    <string name="expenses_summary_title">خلاصه هزینه‌های فروشگاه</string>
+    <string name="expenses_total_label">جمع کل هزینه‌ها</string>
+    <string name="expenses_count_format">%1$s هزینه</string>
+    <string name="expenses_search_hint">جستجو در هزینه‌ها (عنوان، دسته‌بندی، یادداشت)...</string>
+    <string name="expenses_add_button">ثبت هزینه جدید</string>
+    <string name="expenses_edit_title">ویرایش هزینه فروشگاه</string>
+    <string name="expenses_empty_title">هنوز هزینه‌ای ثبت نشده است</string>
+    <string name="expenses_empty_subtitle">هزینه‌های جاری فروشگاه مانند اجاره، برق، اینترنت، بسته‌بندی و تبلیغات را ثبت کنید تا مخارج خود را دقیق پیگیری کنید.</string>
+    <string name="expenses_title_label">عنوان هزینه</string>
+    <string name="expenses_title_placeholder">مثلاً اجاره مغازه، قبض برق، تبلیغات...</string>
+    <string name="expenses_category_label">دسته‌بندی هزینه (اختیاری)</string>
+    <string name="expenses_category_placeholder">مثلاً اجاره، قبوض، حقوق، ارسال...</string>
+    <string name="expenses_amount_label">مبلغ هزینه</string>
+    <string name="expenses_date_label">تاریخ هزینه (شمسی)</string>
+    <string name="expenses_gateway_label">روش / درگاه پرداخت (اختیاری)</string>
+    <string name="expenses_note_label">توضیحات (اختیاری)</string>
+    <string name="expenses_save_button">ذخیره هزینه</string>
+    <string name="expenses_error_required">عنوان و مبلغ معتبر الزامی است</string>
+    <string name="confirm_delete_expense_body">آیا از حذف هزینه «%1$s» مطمئن هستید؟</string>
+    <string name="snackbar_expense_saved">هزینه فروشگاه با موفقیت ذخیره شد</string>
+    <string name="snackbar_expense_deleted">هزینه فروشگاه حذف شد</string>
+
+    <!-- New Dashboard, Customers, Transactions & Expenses Strings -->
+    <string name="chart_series_total_sales">فروش</string>
+    <string name="customers_block_vip_title">مشتریان VIP</string>
+    <string name="customers_block_top_title">مشتریان برتر</string>
+    <string name="customers_block_new_title">مشتریان جدید</string>
+    <string name="customers_vip_toggle_title">مشتری ویژه (VIP)</string>
+    <string name="customers_vip_toggle_subtitle">با ستاره‌دار کردن، این مشتری در لیست VIP نمایش داده می‌شود</string>
+    <string name="customers_vip_sheet_title">مشتریان VIP (ستاره‌دار)</string>
+    <string name="customers_vip_empty">هنوز مشتری ستاره‌دار (VIP) ثبت نشده است. هنگام افزودن یا ویرایش مشتری، ستاره VIP را فعال کنید.</string>
+    <string name="customers_top_sheet_title">۱۰ مشتری برتر</string>
+    <string name="customers_top_sort_amount">بر اساس مبلغ خرید</string>
+    <string name="customers_top_sort_count">بر اساس تعداد خرید</string>
+    <string name="customers_top_empty">هنوز خریدی برای رتبه‌بندی مشتریان ثبت نشده است.</string>
+    <string name="customers_new_sheet_title">۱۰ مشتری جدید</string>
+    <string name="customers_new_empty">هنوز مشتری جدیدی ثبت نشده است.</string>
+    <string name="customers_delete_button">حذف مشتری</string>
+    <string name="confirm_delete_customer_body">آیا از حذف مشتری «%1$s» مطمئن هستید؟</string>
+    <string name="tx_number_label">شماره تراکنش %1$s</string>
+    <string name="tx_items_count_format">%1$s قلم</string>
+    <string name="tx_details_button">جزئیات</string>
+    <string name="tx_invoice_items_title">اقلام فاکتور</string>
+    <string name="confirm_delete_invoice_tx_body">آیا از حذف تراکنش «%1$s» و بازگرداندن موجودی اقلام آن به انبار مطمئن هستید؟</string>
+    <string name="expenses_share_chart_title">سهم درصدی هزینه‌ها</string>
+    <string name="expenses_share_empty">در بازه تاریخ انتخاب‌شده هزینه‌ای ثبت نشده است</string>
+    <string name="expenses_date_filter_title">فیلتر بازه تاریخ</string>
+    <string name="expenses_add_fab_label">ثبت هزینه</string>
+    <string name="expenses_uncategorized">سایر هزینه‌ها</string>
+    <string name="confirm_delete_gateway_body">آیا از حذف درگاه پرداخت «%1$s» مطمئن هستید؟</string>
+    <string name="customer_last_visit_label">آخرین مراجعه</string>
+    <string name="customer_last_visit_none">ثبت نشده</string>
+    <string name="action_edit">ویرایش</string>
+    <string name="action_delete">حذف</string>
+    <string name="funding_share_chart_title">سهم درصدی فاندهای دریافتی</string>
+    <string name="funding_share_empty">در بازه تاریخ انتخاب‌شده فاندی ثبت نشده است</string>
+    <string name="funding_add_fab_label">ثبت فاند</string>
+    <string name="funding_search_hint">جستجو در فاندها (عنوان، توضیحات، تاریخ)...</string>
+    <string name="funding_total_label">جمع کل فاندها</string>
+    <string name="drawer_stores_chip">فروشگاه‌ها</string>
+
+    <!-- Warehouse Product Code, Dropdowns & Direct/Manual Pricing -->
+    <string name="warehouse_label_product_code">کد کالا (اختیاری)</string>
+    <string name="warehouse_placeholder_product_code">مثلاً SKU-1024 یا بارکد کالا</string>
+    <string name="warehouse_code_badge_format">کد: %1$s</string>
+    <string name="warehouse_search_hint_with_code">جستجو (نام، کد کالا، دسته، تأمین‌کننده، تاریخ)...</string>
+    <string name="pos_search_hint_with_code">جستجوی نام یا کد کالا برای افزودن به سبد...</string>
+    <string name="warehouse_category_none">بدون دسته‌بندی</string>
+    <string name="warehouse_category_add_menu">+ افزودن دسته‌بندی جدید</string>
+    <string name="warehouse_category_dialog_title">افزودن دسته‌بندی جدید</string>
+    <string name="warehouse_category_dialog_label">نام دسته‌بندی</string>
+    <string name="warehouse_supplier_none">بدون تأمین‌کننده</string>
+    <string name="warehouse_supplier_add_menu">+ افزودن تأمین‌کننده جدید</string>
+    <string name="warehouse_supplier_dialog_title">افزودن تأمین‌کننده جدید</string>
+    <string name="warehouse_action_add_save">افزودن</string>
+
+    <string name="warehouse_cash_price_section_title">تعیین قیمت فروش نقدی</string>
+    <string name="warehouse_cash_mode_direct">ورود مستقیم قیمت</string>
+    <string name="warehouse_cash_mode_calculator">استفاده از محاسبه‌گر</string>
+    <string name="warehouse_direct_cash_price_label">قیمت فروش نقدی (مستقیم)</string>
+    <string name="warehouse_direct_cash_price_placeholder">مثلاً ۱۲٬۰۰۰٬۰۰۰</string>
+    <string name="warehouse_direct_margin_summary_format">سود واحد: %1$s %2$s • %3$s٪ روی تمام‌شده • %4$s٪ مارجین فروش</string>
+    <string name="warehouse_direct_loss_summary_format">زیان واحد: %1$s %2$s • %3$s٪ روی تمام‌شده</string>
+
+    <string name="warehouse_installment_section_title">تعیین قیمت فروش قسطی</string>
+    <string name="warehouse_installment_mode_auto">خودکار (+%1$s٪)</string>
+    <string name="warehouse_installment_mode_manual">ثبت دستی قیمت قسطی</string>
+    <string name="warehouse_manual_installment_label">قیمت فروش قسطی (دستی)</string>
+    <string name="warehouse_manual_installment_placeholder">مثلاً ۱۴٬۵۰۰٬۰۰۰</string>
+    <string name="warehouse_manual_inst_summary_format">+%1$s٪ نسبت به نقدی • +%2$s٪ سود کل روی تمام‌شده</string>
+    <string name="warehouse_manual_inst_badge">دستی (+%1$s٪)</string>
+
+    <!-- Configurable Amount Rounding Settings -->
+    <string name="settings_rounding_title">گرد کردن خودکار مبلغ‌ها</string>
+    <string name="settings_rounding_subtitle">گرد کردن قیمت فروش نقدی و اقساطی در محاسبه‌گر به مضرب دلخواه</string>
+    <string name="settings_rounding_step_label">مضرب گرد کردن (%1$s)</string>
+    <string name="settings_rounding_custom_placeholder">مثلاً ۱۰۰۰ یا ۵۰۰۰۰</string>
+    <string name="settings_rounding_summary_format">گرد به %1$s</string>
+
+    <!-- Navigation Drawer & Pro Price Calculator -->
+    <string name="nav_pro_calculator">محاسبه‌گر قیمت حرفه‌ای</string>
+    <string name="drawer_pro_calculator_subtitle">محاسبه قیمت تمام‌شده، مارجین، قسط سفارشی و ارسال</string>
+    <string name="pro_calc_cost_card_title">بهای خرید و هزینه‌های جانبی</string>
+    <string name="pro_calc_extra_overhead_label">سایر هزینه‌ها و بسته‌بندی (٪)</string>
+    <string name="pro_calc_extra_overhead_placeholder">مثلاً ۲</string>
+    <string name="pro_calc_extra_overhead_equivalent_format">هزینه جانبی: %1$s %2$s</string>
+    <string name="pro_calc_custom_months_label">تعداد اقساط دلخواه (ماه)</string>
+    <string name="pro_calc_rounding_toggle">گرد کردن خودکار مبلغ‌های خروجی</string>
+    <string name="pro_calc_unit_label">واحدهای کل / شرح کالا (اختیاری)</string>
+    <string name="pro_calc_product_placeholder">مثلاً آیفون ۱۶ پرو مکس</string>
+    <string name="pro_calc_total_profit_with_inst">سود خالص با فروش قسطی</string>
+    <string name="pro_calc_share_button">ارسال / اشتراک‌گذاری نتیجه</string>
+    <string name="placeholder_down_payment">مثلاً ۲٬۰۰۰٬۰۰۰</string>
+
+    <!-- Accessibility -->
+    <string name="cd_open_menu">باز کردن منوی اصلی</string>
+    <string name="cd_open_settings">باز کردن تنظیمات</string>
+    <string name="cd_settings_button">تنظیمات برنامه، حساب گوگل و پشتیبان ابری</string>
+    <string name="cd_theme_toggle">تغییر بین تم لایت، دارک و پیور بلک</string>
+    <string name="cd_store_profile_avatar">پروفایل و مدیریت فروشگاه‌ها</string>
+    <string name="cd_share_quote">اشتراک‌گذاری گزارش</string>
+    <string name="cd_export_pdf">خروجی PDF فاکتور</string>
+    <string name="cd_delete_item">حذف مورد</string>
+    <string name="cd_edit_item">ویرایش مورد</string>
+    <string name="cd_increase_qty">افزایش تعداد</string>
+    <string name="cd_decrease_qty">کاهش تعداد</string>
+    <string name="cd_open_calendar">باز کردن تقویم شمسی</string>
+    <string name="cd_expand_details">نمایش یا بستن جزئیات</string>
+</resources>

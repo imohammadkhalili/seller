@@ -1,0 +1,489 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny all reads and writes
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helper Functions ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && !id.matches('.*[/\\.].*');
+    }
+
+    function isCurrency(code) {
+      return code in ['TOMAN', 'RIAL', 'USD'];
+    }
+
+    function isMarginMode(mode) {
+      return mode in ['FIXED_AMOUNT', 'MARKUP_PERCENT', 'GROSS_MARGIN_PERCENT'];
+    }
+
+    function isPurchasePaymentType(code) {
+      return code in ['CASH', 'CREDIT'];
+    }
+
+    function isSaleType(code) {
+      return code in ['CASH', 'INSTALLMENT'];
+    }
+
+    function isDiscountMode(mode) {
+      return mode in ['FIXED_AMOUNT', 'PERCENT'];
+    }
+
+    function isPaymentMethod(code) {
+      return code in ['CASH', 'NON_CASH', 'SPLIT'];
+    }
+
+    function isFundingSourceType(code) {
+      return code in ['INDIVIDUAL', 'LEGAL_ENTITY'];
+    }
+
+    function isTimestampValid(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+        'uid', 'email', 'displayName', 'role', 'activeStoreId', 'currencyCode',
+        'installmentRatePercent', 'installmentEnabled', 'lowStockThreshold',
+        'posGridColumns', 'roundingEnabled', 'roundingMultiple', 'storesJson',
+        'paymentGatewaysJson', 'customCategories', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid', 'email', 'displayName', 'photoUrl', 'role', 'activeStoreId',
+        'currencyCode', 'installmentRatePercent', 'installmentEnabled',
+        'lowStockThreshold', 'posGridColumns', 'roundingEnabled',
+        'roundingMultiple', 'storesJson', 'paymentGatewaysJson',
+        'customCategories', 'createdAt', 'updatedAt'
+      ])
+      && data.uid == userId
+      && data.email is string && data.email.size() <= 160
+      && data.displayName is string && data.displayName.size() <= 120
+      && (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 500))
+      && data.role == 'owner'
+      && data.activeStoreId is string && data.activeStoreId.size() >= 1 && data.activeStoreId.size() <= 64
+      && isCurrency(data.currencyCode)
+      && data.installmentRatePercent is number && data.installmentRatePercent >= 0 && data.installmentRatePercent <= 200
+      && data.installmentEnabled is bool
+      && data.lowStockThreshold is int && data.lowStockThreshold >= 1 && data.lowStockThreshold <= 500
+      && data.posGridColumns is int && data.posGridColumns >= 1 && data.posGridColumns <= 3
+      && data.roundingEnabled is bool
+      && data.roundingMultiple is int && data.roundingMultiple >= 100 && data.roundingMultiple <= 10000000
+      && data.storesJson is string && data.storesJson.size() <= 100000
+      && data.paymentGatewaysJson is string && data.paymentGatewaysJson.size() <= 50000
+      && data.customCategories is list && data.customCategories.size() <= 200
+      && isTimestampValid(data.createdAt)
+      && isTimestampValid(data.updatedAt);
+    }
+
+    function isValidWarehouseItem(data, userId) {
+      return data.keys().hasAll([
+        'userId', 'localId', 'name', 'productCode', 'category', 'supplierName',
+        'purchaseDate', 'purchasePrice', 'freightPercent', 'unitFreightCost',
+        'unitTotalCost', 'unitMarginAmount', 'cashPrice', 'installmentPrice',
+        'manualInstallmentPrice', 'installmentRatePercent', 'marginModeName',
+        'marginInputText', 'stockQuantity', 'note', 'currencyCode',
+        'purchasePaymentTypeCode', 'creditDurationDays', 'dueDate',
+        'creditAmount', 'supplierSettled', 'createdAtMillis', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'userId', 'localId', 'name', 'productCode', 'category', 'supplierName',
+        'purchaseDate', 'purchasePrice', 'freightPercent', 'unitFreightCost',
+        'unitTotalCost', 'unitMarginAmount', 'cashPrice', 'installmentPrice',
+        'manualInstallmentPrice', 'installmentRatePercent', 'marginModeName',
+        'marginInputText', 'stockQuantity', 'note', 'currencyCode',
+        'purchasePaymentTypeCode', 'creditDurationDays', 'dueDate',
+        'creditAmount', 'supplierSettled', 'createdAtMillis', 'createdAt', 'updatedAt'
+      ])
+      && data.userId == userId
+      && data.localId is int && data.localId >= 0
+      && data.name is string && data.name.size() >= 1 && data.name.size() <= 200
+      && data.productCode is string && data.productCode.size() <= 80
+      && data.category is string && data.category.size() <= 100
+      && data.supplierName is string && data.supplierName.size() <= 120
+      && data.purchaseDate is string && data.purchaseDate.size() <= 32
+      && data.purchasePrice is number && data.purchasePrice >= 0
+      && data.freightPercent is number && data.freightPercent >= 0 && data.freightPercent <= 1000
+      && data.unitFreightCost is number && data.unitFreightCost >= 0
+      && data.unitTotalCost is number && data.unitTotalCost >= 0
+      && data.unitMarginAmount is number
+      && data.cashPrice is number && data.cashPrice >= 0
+      && data.installmentPrice is number && data.installmentPrice >= 0
+      && data.manualInstallmentPrice is bool
+      && data.installmentRatePercent is number && data.installmentRatePercent >= 0 && data.installmentRatePercent <= 200
+      && isMarginMode(data.marginModeName)
+      && data.marginInputText is string && data.marginInputText.size() <= 40
+      && data.stockQuantity is int && data.stockQuantity >= 0 && data.stockQuantity <= 1000000
+      && data.note is string && data.note.size() <= 500
+      && isCurrency(data.currencyCode)
+      && isPurchasePaymentType(data.purchasePaymentTypeCode)
+      && data.creditDurationDays is int && data.creditDurationDays >= 0 && data.creditDurationDays <= 3650
+      && data.dueDate is string && data.dueDate.size() <= 32
+      && data.creditAmount is number && data.creditAmount >= 0
+      && data.supplierSettled is bool
+      && data.createdAtMillis is int && data.createdAtMillis >= 0
+      && isTimestampValid(data.createdAt)
+      && isTimestampValid(data.updatedAt);
+    }
+
+    function isValidCustomer(data, userId) {
+      return data.keys().hasAll([
+        'userId', 'localId', 'name', 'phone', 'address', 'note',
+        'manualDebtPaid', 'vip', 'createdAtMillis', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'userId', 'localId', 'name', 'phone', 'address', 'note',
+        'manualDebtPaid', 'vip', 'createdAtMillis', 'createdAt', 'updatedAt'
+      ])
+      && data.userId == userId
+      && data.localId is int && data.localId >= 0
+      && data.name is string && data.name.size() >= 1 && data.name.size() <= 200
+      && data.phone is string && data.phone.size() <= 40
+      && data.address is string && data.address.size() <= 400
+      && data.note is string && data.note.size() <= 500
+      && data.manualDebtPaid is number && data.manualDebtPaid >= 0
+      && data.vip is bool
+      && data.createdAtMillis is int && data.createdAtMillis >= 0
+      && isTimestampValid(data.createdAt)
+      && isTimestampValid(data.updatedAt);
+    }
+
+    function isValidSupplier(data, userId) {
+      return data.keys().hasAll([
+        'userId', 'localId', 'name', 'phone', 'address', 'note',
+        'manualDebtPaid', 'createdAtMillis', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'userId', 'localId', 'name', 'phone', 'address', 'note',
+        'manualDebtPaid', 'createdAtMillis', 'createdAt', 'updatedAt'
+      ])
+      && data.userId == userId
+      && data.localId is int && data.localId >= 0
+      && data.name is string && data.name.size() >= 1 && data.name.size() <= 200
+      && data.phone is string && data.phone.size() <= 40
+      && data.address is string && data.address.size() <= 400
+      && data.note is string && data.note.size() <= 500
+      && data.manualDebtPaid is number && data.manualDebtPaid >= 0
+      && data.createdAtMillis is int && data.createdAtMillis >= 0
+      && isTimestampValid(data.createdAt)
+      && isTimestampValid(data.updatedAt);
+    }
+
+    function isValidPurchaseInvoice(data, userId) {
+      return data.keys().hasAll([
+        'userId', 'localId', 'invoiceNumber', 'supplierName', 'purchaseDate',
+        'purchaseTime', 'currencyCode', 'paymentTypeCode', 'creditDurationDays',
+        'dueDate', 'settled', 'note', 'itemsJson', 'createdAtMillis',
+        'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'userId', 'localId', 'invoiceNumber', 'supplierId', 'supplierName',
+        'purchaseDate', 'purchaseTime', 'currencyCode', 'paymentTypeCode',
+        'creditDurationDays', 'dueDate', 'settled', 'note', 'itemsJson',
+        'createdAtMillis', 'createdAt', 'updatedAt'
+      ])
+      && data.userId == userId
+      && data.localId is int && data.localId >= 0
+      && data.invoiceNumber is string && data.invoiceNumber.size() <= 64
+      && (!('supplierId' in data) || (data.supplierId is int && data.supplierId >= 0))
+      && data.supplierName is string && data.supplierName.size() <= 200
+      && data.purchaseDate is string && data.purchaseDate.size() <= 32
+      && data.purchaseTime is string && data.purchaseTime.size() <= 16
+      && isCurrency(data.currencyCode)
+      && isPurchasePaymentType(data.paymentTypeCode)
+      && data.creditDurationDays is int && data.creditDurationDays >= 0 && data.creditDurationDays <= 3650
+      && data.dueDate is string && data.dueDate.size() <= 32
+      && data.settled is bool
+      && data.note is string && data.note.size() <= 500
+      && data.itemsJson is string && data.itemsJson.size() <= 100000
+      && data.createdAtMillis is int && data.createdAtMillis >= 0
+      && isTimestampValid(data.createdAt)
+      && isTimestampValid(data.updatedAt);
+    }
+
+    function isValidSaleRecord(data, userId) {
+      return data.keys().hasAll([
+        'userId', 'localId', 'invoiceId', 'customerName', 'productName',
+        'saleDate', 'saleTime', 'quantity', 'saleTypeCode', 'currencyCode',
+        'unitPurchasePrice', 'freightPercent', 'unitFreightCost', 'unitTotalCost',
+        'unitMarginAmount', 'unitCashPrice', 'unitInstallmentPrice',
+        'installmentRatePercent', 'installmentMonths', 'downPayment',
+        'marginModeName', 'marginInputText', 'discountModeName',
+        'discountInputValue', 'discountAmount', 'paymentMethodCode',
+        'cashPaidAmount', 'nonCashPaidAmount', 'debtAmount', 'paymentGatewayId',
+        'paymentGatewayName', 'gatewayFeePercent', 'gatewayFeeAmount',
+        'customerNote', 'createdAtMillis', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'userId', 'localId', 'invoiceId', 'warehouseItemId', 'customerId',
+        'customerName', 'productName', 'saleDate', 'saleTime', 'quantity',
+        'saleTypeCode', 'currencyCode', 'unitPurchasePrice', 'freightPercent',
+        'unitFreightCost', 'unitTotalCost', 'unitMarginAmount', 'unitCashPrice',
+        'unitInstallmentPrice', 'installmentRatePercent', 'installmentMonths',
+        'downPayment', 'marginModeName', 'marginInputText', 'discountModeName',
+        'discountInputValue', 'discountAmount', 'paymentMethodCode',
+        'cashPaidAmount', 'nonCashPaidAmount', 'debtAmount', 'paymentGatewayId',
+        'paymentGatewayName', 'gatewayFeePercent', 'gatewayFeeAmount',
+        'customerNote', 'createdAtMillis', 'createdAt', 'updatedAt'
+      ])
+      && data.userId == userId
+      && data.localId is int && data.localId >= 0
+      && data.invoiceId is string && data.invoiceId.size() <= 64
+      && (!('warehouseItemId' in data) || (data.warehouseItemId is int && data.warehouseItemId >= 0))
+      && (!('customerId' in data) || (data.customerId is int && data.customerId >= 0))
+      && data.customerName is string && data.customerName.size() <= 200
+      && data.productName is string && data.productName.size() <= 200
+      && data.saleDate is string && data.saleDate.size() <= 32
+      && data.saleTime is string && data.saleTime.size() <= 16
+      && data.quantity is int && data.quantity >= 1 && data.quantity <= 100000
+      && isSaleType(data.saleTypeCode)
+      && isCurrency(data.currencyCode)
+      && data.unitPurchasePrice is number && data.unitPurchasePrice >= 0
+      && data.freightPercent is number && data.freightPercent >= 0
+      && data.unitFreightCost is number && data.unitFreightCost >= 0
+      && data.unitTotalCost is number && data.unitTotalCost >= 0
+      && data.unitMarginAmount is number
+      && data.unitCashPrice is number && data.unitCashPrice >= 0
+      && data.unitInstallmentPrice is number && data.unitInstallmentPrice >= 0
+      && data.installmentRatePercent is number && data.installmentRatePercent >= 0 && data.installmentRatePercent <= 200
+      && data.installmentMonths is int && data.installmentMonths >= 1 && data.installmentMonths <= 60
+      && data.downPayment is number && data.downPayment >= 0
+      && isMarginMode(data.marginModeName)
+      && data.marginInputText is string && data.marginInputText.size() <= 40
+      && isDiscountMode(data.discountModeName)
+      && data.discountInputValue is number && data.discountInputValue >= 0
+      && data.discountAmount is number && data.discountAmount >= 0
+      && isPaymentMethod(data.paymentMethodCode)
+      && data.cashPaidAmount is number && data.cashPaidAmount >= 0
+      && data.nonCashPaidAmount is number && data.nonCashPaidAmount >= 0
+      && data.debtAmount is number && data.debtAmount >= 0
+      && data.paymentGatewayId is string && data.paymentGatewayId.size() <= 80
+      && data.paymentGatewayName is string && data.paymentGatewayName.size() <= 80
+      && data.gatewayFeePercent is number && data.gatewayFeePercent >= 0 && data.gatewayFeePercent <= 100
+      && data.gatewayFeeAmount is number && data.gatewayFeeAmount >= 0
+      && data.customerNote is string && data.customerNote.size() <= 500
+      && data.createdAtMillis is int && data.createdAtMillis >= 0
+      && isTimestampValid(data.createdAt)
+      && isTimestampValid(data.updatedAt);
+    }
+
+    function isValidFundingRecord(data, userId) {
+      return data.keys().hasAll([
+        'userId', 'localId', 'title', 'sourceTypeCode', 'principalAmount',
+        'installmentMonths', 'interestRatePercent', 'paidInstallments',
+        'receivedDate', 'currencyCode', 'note', 'createdAtMillis',
+        'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'userId', 'localId', 'title', 'sourceTypeCode', 'principalAmount',
+        'installmentMonths', 'interestRatePercent', 'paidInstallments',
+        'receivedDate', 'currencyCode', 'note', 'createdAtMillis',
+        'createdAt', 'updatedAt'
+      ])
+      && data.userId == userId
+      && data.localId is int && data.localId >= 0
+      && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+      && isFundingSourceType(data.sourceTypeCode)
+      && data.principalAmount is number && data.principalAmount > 0
+      && data.installmentMonths is int && data.installmentMonths >= 1 && data.installmentMonths <= 360
+      && data.interestRatePercent is number && data.interestRatePercent >= 0 && data.interestRatePercent <= 500
+      && data.paidInstallments is int && data.paidInstallments >= 0 && data.paidInstallments <= data.installmentMonths
+      && data.receivedDate is string && data.receivedDate.size() <= 32
+      && isCurrency(data.currencyCode)
+      && data.note is string && data.note.size() <= 500
+      && data.createdAtMillis is int && data.createdAtMillis >= 0
+      && isTimestampValid(data.createdAt)
+      && isTimestampValid(data.updatedAt);
+    }
+
+    function isValidStoreExpense(data, userId) {
+      return data.keys().hasAll([
+        'userId', 'localId', 'title', 'category', 'amount', 'expenseDate',
+        'paymentGatewayName', 'currencyCode', 'note', 'createdAtMillis',
+        'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'userId', 'localId', 'title', 'category', 'amount', 'expenseDate',
+        'paymentGatewayName', 'currencyCode', 'note', 'createdAtMillis',
+        'createdAt', 'updatedAt'
+      ])
+      && data.userId == userId
+      && data.localId is int && data.localId >= 0
+      && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+      && data.category is string && data.category.size() <= 100
+      && data.amount is number && data.amount > 0
+      && data.expenseDate is string && data.expenseDate.size() <= 32
+      && data.paymentGatewayName is string && data.paymentGatewayName.size() <= 80
+      && isCurrency(data.currencyCode)
+      && data.note is string && data.note.size() <= 500
+      && data.createdAtMillis is int && data.createdAtMillis >= 0
+      && isTimestampValid(data.createdAt)
+      && isTimestampValid(data.updatedAt);
+    }
+
+    // --- Collection Rules ---
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && isValidId(userId) && isValidUserProfile(incoming(), userId);
+      allow update: if isOwner(userId) && isValidId(userId)
+                    && incoming().uid == existing().uid
+                    && incoming().role == existing().role
+                    && incoming().createdAt == existing().createdAt
+                    && incoming().diff(existing()).affectedKeys().hasOnly([
+                      'email', 'displayName', 'photoUrl', 'activeStoreId', 'currencyCode',
+                      'installmentRatePercent', 'installmentEnabled', 'lowStockThreshold',
+                      'posGridColumns', 'roundingEnabled', 'roundingMultiple', 'storesJson',
+                      'paymentGatewaysJson', 'customCategories', 'updatedAt'
+                    ])
+                    && isValidUserProfile(incoming(), userId);
+      allow delete: if false;
+
+      match /warehouseItems/{itemId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(itemId) && isValidWarehouseItem(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(itemId)
+                      && incoming().userId == existing().userId
+                      && incoming().localId == existing().localId
+                      && incoming().createdAtMillis == existing().createdAtMillis
+                      && incoming().createdAt == existing().createdAt
+                      && incoming().diff(existing()).affectedKeys().hasOnly([
+                        'name', 'productCode', 'category', 'supplierName', 'purchaseDate',
+                        'purchasePrice', 'freightPercent', 'unitFreightCost', 'unitTotalCost',
+                        'unitMarginAmount', 'cashPrice', 'installmentPrice',
+                        'manualInstallmentPrice', 'installmentRatePercent', 'marginModeName',
+                        'marginInputText', 'stockQuantity', 'note', 'currencyCode',
+                        'purchasePaymentTypeCode', 'creditDurationDays', 'dueDate',
+                        'creditAmount', 'supplierSettled', 'updatedAt'
+                      ])
+                      && isValidWarehouseItem(incoming(), userId);
+        allow delete: if isOwner(userId) && isValidId(itemId);
+      }
+
+      match /customers/{customerId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(customerId) && isValidCustomer(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(customerId)
+                      && incoming().userId == existing().userId
+                      && incoming().localId == existing().localId
+                      && incoming().createdAtMillis == existing().createdAtMillis
+                      && incoming().createdAt == existing().createdAt
+                      && incoming().diff(existing()).affectedKeys().hasOnly([
+                        'name', 'phone', 'address', 'note', 'manualDebtPaid', 'vip', 'updatedAt'
+                      ])
+                      && isValidCustomer(incoming(), userId);
+        allow delete: if isOwner(userId) && isValidId(customerId);
+      }
+
+      match /suppliers/{supplierId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(supplierId) && isValidSupplier(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(supplierId)
+                      && incoming().userId == existing().userId
+                      && incoming().localId == existing().localId
+                      && incoming().createdAtMillis == existing().createdAtMillis
+                      && incoming().createdAt == existing().createdAt
+                      && incoming().diff(existing()).affectedKeys().hasOnly([
+                        'name', 'phone', 'address', 'note', 'manualDebtPaid', 'updatedAt'
+                      ])
+                      && isValidSupplier(incoming(), userId);
+        allow delete: if isOwner(userId) && isValidId(supplierId);
+      }
+
+      match /purchaseInvoices/{invoiceId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(invoiceId) && isValidPurchaseInvoice(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(invoiceId)
+                      && incoming().userId == existing().userId
+                      && incoming().localId == existing().localId
+                      && incoming().createdAtMillis == existing().createdAtMillis
+                      && incoming().createdAt == existing().createdAt
+                      && incoming().diff(existing()).affectedKeys().hasOnly([
+                        'invoiceNumber', 'supplierId', 'supplierName', 'purchaseDate',
+                        'purchaseTime', 'currencyCode', 'paymentTypeCode',
+                        'creditDurationDays', 'dueDate', 'settled', 'note',
+                        'itemsJson', 'updatedAt'
+                      ])
+                      && isValidPurchaseInvoice(incoming(), userId);
+        allow delete: if isOwner(userId) && isValidId(invoiceId);
+      }
+
+      match /sales/{saleId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(saleId) && isValidSaleRecord(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(saleId)
+                      && incoming().userId == existing().userId
+                      && incoming().localId == existing().localId
+                      && incoming().createdAtMillis == existing().createdAtMillis
+                      && incoming().createdAt == existing().createdAt
+                      && incoming().diff(existing()).affectedKeys().hasOnly([
+                        'invoiceId', 'warehouseItemId', 'customerId', 'customerName',
+                        'productName', 'saleDate', 'saleTime', 'quantity', 'saleTypeCode',
+                        'currencyCode', 'unitPurchasePrice', 'freightPercent',
+                        'unitFreightCost', 'unitTotalCost', 'unitMarginAmount',
+                        'unitCashPrice', 'unitInstallmentPrice', 'installmentRatePercent',
+                        'installmentMonths', 'downPayment', 'marginModeName',
+                        'marginInputText', 'discountModeName', 'discountInputValue',
+                        'discountAmount', 'paymentMethodCode', 'cashPaidAmount',
+                        'nonCashPaidAmount', 'debtAmount', 'paymentGatewayId',
+                        'paymentGatewayName', 'gatewayFeePercent', 'gatewayFeeAmount',
+                        'customerNote', 'updatedAt'
+                      ])
+                      && isValidSaleRecord(incoming(), userId);
+        allow delete: if isOwner(userId) && isValidId(saleId);
+      }
+
+      match /fundingRecords/{recordId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(recordId) && isValidFundingRecord(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(recordId)
+                      && incoming().userId == existing().userId
+                      && incoming().localId == existing().localId
+                      && incoming().createdAtMillis == existing().createdAtMillis
+                      && incoming().createdAt == existing().createdAt
+                      && incoming().diff(existing()).affectedKeys().hasOnly([
+                        'title', 'sourceTypeCode', 'principalAmount', 'installmentMonths',
+                        'interestRatePercent', 'paidInstallments', 'receivedDate',
+                        'currencyCode', 'note', 'updatedAt'
+                      ])
+                      && isValidFundingRecord(incoming(), userId);
+        allow delete: if isOwner(userId) && isValidId(recordId);
+      }
+
+      match /storeExpenses/{expenseId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(expenseId) && isValidStoreExpense(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(expenseId)
+                      && incoming().userId == existing().userId
+                      && incoming().localId == existing().localId
+                      && incoming().createdAtMillis == existing().createdAtMillis
+                      && incoming().createdAt == existing().createdAt
+                      && incoming().diff(existing()).affectedKeys().hasOnly([
+                        'title', 'category', 'amount', 'expenseDate',
+                        'paymentGatewayName', 'currencyCode', 'note', 'updatedAt'
+                      ])
+                      && isValidStoreExpense(incoming(), userId);
+        allow delete: if isOwner(userId) && isValidId(expenseId);
+      }
+    }
+  }
+}

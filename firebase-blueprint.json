@@ -1,0 +1,308 @@
+{
+  "entities": {
+    "UserStoreProfile": {
+      "title": "UserStoreProfile",
+      "description": "Authenticated user account and synced store preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID of the owner" },
+        "email": { "type": "string", "description": "Google account email" },
+        "displayName": { "type": "string", "description": "Display name" },
+        "photoUrl": { "type": "string", "description": "Profile photo URL" },
+        "role": { "type": "string", "enum": ["owner"] },
+        "activeStoreId": { "type": "string" },
+        "currencyCode": { "type": "string", "enum": ["TOMAN", "RIAL", "USD"] },
+        "installmentRatePercent": { "type": "number" },
+        "installmentEnabled": { "type": "boolean" },
+        "lowStockThreshold": { "type": "integer" },
+        "posGridColumns": { "type": "integer" },
+        "roundingEnabled": { "type": "boolean" },
+        "roundingMultiple": { "type": "integer" },
+        "storesJson": { "type": "string" },
+        "paymentGatewaysJson": { "type": "string" },
+        "customCategories": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "role",
+        "activeStoreId",
+        "currencyCode",
+        "installmentRatePercent",
+        "installmentEnabled",
+        "lowStockThreshold",
+        "posGridColumns",
+        "roundingEnabled",
+        "roundingMultiple",
+        "storesJson",
+        "paymentGatewaysJson",
+        "customCategories",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WarehouseItemDoc": {
+      "title": "WarehouseItemDoc",
+      "description": "Store warehouse product item owned by the user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "localId": { "type": "integer" },
+        "name": { "type": "string" },
+        "productCode": { "type": "string" },
+        "category": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "purchaseDate": { "type": "string" },
+        "purchasePrice": { "type": "number" },
+        "freightPercent": { "type": "number" },
+        "unitFreightCost": { "type": "number" },
+        "unitTotalCost": { "type": "number" },
+        "unitMarginAmount": { "type": "number" },
+        "cashPrice": { "type": "number" },
+        "installmentPrice": { "type": "number" },
+        "manualInstallmentPrice": { "type": "boolean" },
+        "installmentRatePercent": { "type": "number" },
+        "marginModeName": { "type": "string", "enum": ["FIXED_AMOUNT", "MARKUP_PERCENT", "GROSS_MARGIN_PERCENT"] },
+        "marginInputText": { "type": "string" },
+        "stockQuantity": { "type": "integer" },
+        "note": { "type": "string" },
+        "currencyCode": { "type": "string", "enum": ["TOMAN", "RIAL", "USD"] },
+        "purchasePaymentTypeCode": { "type": "string", "enum": ["CASH", "CREDIT"] },
+        "creditDurationDays": { "type": "integer" },
+        "dueDate": { "type": "string" },
+        "creditAmount": { "type": "number" },
+        "supplierSettled": { "type": "boolean" },
+        "createdAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "localId", "name", "productCode", "category", "supplierName",
+        "purchaseDate", "purchasePrice", "freightPercent", "unitFreightCost",
+        "unitTotalCost", "unitMarginAmount", "cashPrice", "installmentPrice",
+        "manualInstallmentPrice", "installmentRatePercent", "marginModeName",
+        "marginInputText", "stockQuantity", "note", "currencyCode",
+        "purchasePaymentTypeCode", "creditDurationDays", "dueDate", "creditAmount",
+        "supplierSettled", "createdAtMillis", "createdAt", "updatedAt"
+      ]
+    },
+    "CustomerDoc": {
+      "title": "CustomerDoc",
+      "description": "Store customer profile owned by the user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "localId": { "type": "integer" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "note": { "type": "string" },
+        "manualDebtPaid": { "type": "number" },
+        "vip": { "type": "boolean" },
+        "createdAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "localId", "name", "phone", "address", "note",
+        "manualDebtPaid", "vip", "createdAtMillis", "createdAt", "updatedAt"
+      ]
+    },
+    "SupplierDoc": {
+      "title": "SupplierDoc",
+      "description": "Store supplier profile owned by the user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "localId": { "type": "integer" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "note": { "type": "string" },
+        "manualDebtPaid": { "type": "number" },
+        "createdAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "localId", "name", "phone", "address", "note",
+        "manualDebtPaid", "createdAtMillis", "createdAt", "updatedAt"
+      ]
+    },
+    "PurchaseInvoiceDoc": {
+      "title": "PurchaseInvoiceDoc",
+      "description": "Purchase invoice owned by the user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "localId": { "type": "integer" },
+        "invoiceNumber": { "type": "string" },
+        "supplierId": { "type": "integer" },
+        "supplierName": { "type": "string" },
+        "purchaseDate": { "type": "string" },
+        "purchaseTime": { "type": "string" },
+        "currencyCode": { "type": "string", "enum": ["TOMAN", "RIAL", "USD"] },
+        "paymentTypeCode": { "type": "string", "enum": ["CASH", "CREDIT"] },
+        "creditDurationDays": { "type": "integer" },
+        "dueDate": { "type": "string" },
+        "settled": { "type": "boolean" },
+        "note": { "type": "string" },
+        "itemsJson": { "type": "string" },
+        "createdAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "localId", "invoiceNumber", "supplierName", "purchaseDate",
+        "purchaseTime", "currencyCode", "paymentTypeCode", "creditDurationDays",
+        "dueDate", "settled", "note", "itemsJson", "createdAtMillis",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "SaleRecordDoc": {
+      "title": "SaleRecordDoc",
+      "description": "POS sale line item owned by the user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "localId": { "type": "integer" },
+        "invoiceId": { "type": "string" },
+        "warehouseItemId": { "type": "integer" },
+        "customerId": { "type": "integer" },
+        "customerName": { "type": "string" },
+        "productName": { "type": "string" },
+        "saleDate": { "type": "string" },
+        "saleTime": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "saleTypeCode": { "type": "string", "enum": ["CASH", "INSTALLMENT"] },
+        "currencyCode": { "type": "string", "enum": ["TOMAN", "RIAL", "USD"] },
+        "unitPurchasePrice": { "type": "number" },
+        "freightPercent": { "type": "number" },
+        "unitFreightCost": { "type": "number" },
+        "unitTotalCost": { "type": "number" },
+        "unitMarginAmount": { "type": "number" },
+        "unitCashPrice": { "type": "number" },
+        "unitInstallmentPrice": { "type": "number" },
+        "installmentRatePercent": { "type": "number" },
+        "installmentMonths": { "type": "integer" },
+        "downPayment": { "type": "number" },
+        "marginModeName": { "type": "string", "enum": ["FIXED_AMOUNT", "MARKUP_PERCENT", "GROSS_MARGIN_PERCENT"] },
+        "marginInputText": { "type": "string" },
+        "discountModeName": { "type": "string", "enum": ["FIXED_AMOUNT", "PERCENT"] },
+        "discountInputValue": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "paymentMethodCode": { "type": "string", "enum": ["CASH", "NON_CASH", "SPLIT"] },
+        "cashPaidAmount": { "type": "number" },
+        "nonCashPaidAmount": { "type": "number" },
+        "debtAmount": { "type": "number" },
+        "paymentGatewayId": { "type": "string" },
+        "paymentGatewayName": { "type": "string" },
+        "gatewayFeePercent": { "type": "number" },
+        "gatewayFeeAmount": { "type": "number" },
+        "customerNote": { "type": "string" },
+        "createdAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "localId", "invoiceId", "customerName", "productName", "saleDate",
+        "saleTime", "quantity", "saleTypeCode", "currencyCode", "unitPurchasePrice",
+        "freightPercent", "unitFreightCost", "unitTotalCost", "unitMarginAmount",
+        "unitCashPrice", "unitInstallmentPrice", "installmentRatePercent",
+        "installmentMonths", "downPayment", "marginModeName", "marginInputText",
+        "discountModeName", "discountInputValue", "discountAmount", "paymentMethodCode",
+        "cashPaidAmount", "nonCashPaidAmount", "debtAmount", "paymentGatewayId",
+        "paymentGatewayName", "gatewayFeePercent", "gatewayFeeAmount", "customerNote",
+        "createdAtMillis", "createdAt", "updatedAt"
+      ]
+    },
+    "FundingRecordDoc": {
+      "title": "FundingRecordDoc",
+      "description": "Received funding record owned by the user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "localId": { "type": "integer" },
+        "title": { "type": "string" },
+        "sourceTypeCode": { "type": "string", "enum": ["INDIVIDUAL", "LEGAL_ENTITY"] },
+        "principalAmount": { "type": "number" },
+        "installmentMonths": { "type": "integer" },
+        "interestRatePercent": { "type": "number" },
+        "paidInstallments": { "type": "integer" },
+        "receivedDate": { "type": "string" },
+        "currencyCode": { "type": "string", "enum": ["TOMAN", "RIAL", "USD"] },
+        "note": { "type": "string" },
+        "createdAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "localId", "title", "sourceTypeCode", "principalAmount",
+        "installmentMonths", "interestRatePercent", "paidInstallments",
+        "receivedDate", "currencyCode", "note", "createdAtMillis",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "StoreExpenseDoc": {
+      "title": "StoreExpenseDoc",
+      "description": "Store operating expense owned by the user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "localId": { "type": "integer" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "amount": { "type": "number" },
+        "expenseDate": { "type": "string" },
+        "paymentGatewayName": { "type": "string" },
+        "currencyCode": { "type": "string", "enum": ["TOMAN", "RIAL", "USD"] },
+        "note": { "type": "string" },
+        "createdAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "localId", "title", "category", "amount", "expenseDate",
+        "paymentGatewayName", "currencyCode", "note", "createdAtMillis",
+        "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserStoreProfile" },
+      "description": "Authenticated user store profile and preferences"
+    },
+    "/users/{userId}/warehouseItems/{itemId}": {
+      "schema": { "$ref": "#/entities/WarehouseItemDoc" },
+      "description": "User's warehouse inventory items"
+    },
+    "/users/{userId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/CustomerDoc" },
+      "description": "User's customer directory"
+    },
+    "/users/{userId}/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/SupplierDoc" },
+      "description": "User's supplier directory"
+    },
+    "/users/{userId}/purchaseInvoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/PurchaseInvoiceDoc" },
+      "description": "User's purchase invoices"
+    },
+    "/users/{userId}/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/SaleRecordDoc" },
+      "description": "User's recorded sales"
+    },
+    "/users/{userId}/fundingRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/FundingRecordDoc" },
+      "description": "User's funding and loans"
+    },
+    "/users/{userId}/storeExpenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/StoreExpenseDoc" },
+      "description": "User's operating expenses"
+    }
+  }
+}

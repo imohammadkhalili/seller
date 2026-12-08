@@ -1,0 +1,6 @@
+{
+  "name": "Seller",
+  "description": "داشبورد هوشمند فروش، مدیریت انبار با محاسبه‌گر قیمت نقدی و اقساطی، نمودار فروش و ثبت تراکنش‌ها",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
